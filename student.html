@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Daily Life</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #f4f6f8;
+      color: #333;
+    }
+
+    header {
+      background: #4a90e2;
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      animation: slideDown 1s ease-out;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    section {
+      padding: 3rem 10%;
+      animation: fadeIn 2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      color: #4a90e2;
+      margin-bottom: 1.5rem;
+    }
+
+    .routine, .activities {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+      height: 180px; 
+      object-fit: cover;
+      margin-bottom: 1rem;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 10px;
+      height: 200px;
+      object-fit: cover;
+      transition: 0.4s ease;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    footer {
+      background: #2e3b4e;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Daily Student Life at Orpcare Secondary School</h1>
+    <p>Experience. Learn. Grow.</p>
+  </header>
+
+  <section>
+    <h2>🕘 Daily Routine</h2>
+    <div class="routine">
+      <div class="card">
+        <img src="orpcare students.jpg" alt="Morning Assembly">
+        <h3>Morning Assembly</h3>
+        <p>Every school day begins with a vibrant morning assembly including national anthem, prayers, and life lessons. Students present news updates, motivational talks, and creative skits.</p>
+      </div>
+      <div class="card">
+        <img src="ssss.jpg" alt="Class Time">
+        <h3>Classroom Learning</h3>
+        <p>Engaging lessons in Mathematics, Science, Languages and more. Smart boards and discussions promote active participation and understanding.</p>
+      </div>
+      <div class="card">
+        <img src="food.jpg" alt="Lunch Time">
+        <h3>Lunch Break</h3>
+        <p>Midday meals served fresh in the cafeteria. It's a moment of relaxation, bonding with friends, or quick revision before afternoon classes.</p>
+      </div>
+      <div class="card">
+        <img src="class room.png" alt="Afternoon Study">
+        <h3>Afternoon Studies</h3>
+        <p>Includes computer labs, science practicals, and homework support. Teachers provide extra help and guidance where needed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>🎯 Activities & Clubs</h2>
+    <div class="activities">
+      <div class="card">
+        <img src="lll.png" alt="Science Club">
+        <h3>Science Club</h3>
+        <p>Students explore real-world science by building projects, competing in fairs, and conducting environmental campaigns.</p>
+      </div>
+      <div class="card">
+        <img src="orpcare team.jpg" alt="Sports Time">
+        <h3>Sports & Fitness</h3>
+        <p>Our school values physical health through sports like football, volleyball, and athletics. We hold inter-class and inter-school tournaments.</p>
+      </div>
+      <div class="card">
+        <img src="child library.jpg" alt="ICT Club">
+        <h3>ICT & Coding Club</h3>
+        <p>Students learn web development, robotics, and participate in national hackathons. Digital literacy is a core skill we nurture.</p>
+      </div>
+      <div class="card">
+        <img src="https://source.unsplash.com/400x300/?art,students" alt="Arts and Culture">
+        <h3>Arts & Culture</h3>
+        <p>Dancing, drama, singing and poetry help students express themselves creatively. We celebrate Rwandan culture through school events.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>📸 Life in Pictures</h2>
+    <div class="gallery">
+      <img src="orpcare nusery.jpg" alt="Classroom Moment">
+      <img src="orpcare students.jpg" alt="Library">
+      <img src="orpcare sports.png" alt="Sports">
+      <img src="good.jpg" alt="Group Study">
+      <img src="child library.jpg" alt="ICT Class">
+      <img src="dance.jpg" alt="Cultural Event">
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Orpcare Secondary School. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Animate cards on scroll
+    const cards = document.querySelectorAll('.card');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animation = 'fadeIn 1s ease forwards';
+        }
+      });
+    }, { threshold: 0.5 });
+
+    cards.forEach(card => {
+      observer.observe(card);
+    });
+  </script>
+
+</body>
+</html>
